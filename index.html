@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nova Tunnel Admin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+
+  <main id="loginView" class="login-wrap">
+    <form id="loginForm" class="card login-card">
+      <h1>Admin Login</h1>
+      <label>Email<input id="loginEmail" type="email" required></label>
+      <label>Password<input id="loginPassword" type="password" required></label>
+      <button id="loginBtn" class="btn primary" type="submit">Login</button>
+    </form>
+  </main>
+
+  <div id="appView" class="hidden">
+    <header id="topbar" class="topbar hidden">
+      <button id="homeBtn" class="btn ghost hidden" type="button">Home</button>
+      <h1 id="title">Home</h1>
+      <button id="logoutBtn" class="btn ghost" type="button">Logout</button>
+    </header>
+
+    <main class="content">
+      <section id="home" class="screen show">
+        <div class="home-grid">
+          <button id="openProfilesBtn" class="home-card" type="button">
+            <strong>Add Profile</strong>
+          </button>
+          <button id="openServersBtn" class="home-card" type="button">
+            <strong>Add Server</strong>
+          </button>
+        </div>
+      </section>
+
+      <section id="profiles" class="screen">
+        <form id="profileForm" class="card form narrow">
+          <h2 id="profileFormTitle">Add Profile</h2>
+          <input id="profileDocId" type="hidden">
+          <label>Profile Name<input id="profileName" required></label>
+          <label>Profile Icon<input id="profileIconUrl" list="profileIconCodes" placeholder="yt, facebook, robi, gp or https://example.com/icon.png" required></label>
+          <label>Serial Number<input id="profileSerialNumber" type="number" min="1" step="1" required></label>
+          <datalist id="profileIconCodes">
+            <option value="yt"></option>
+            <option value="facebook"></option>
+            <option value="messenger"></option>
+            <option value="whatsapp"></option>
+            <option value="instagram"></option>
+            <option value="tiktok"></option>
+            <option value="telegram"></option>
+            <option value="imo"></option>
+            <option value="x"></option>
+            <option value="linkedin"></option>
+            <option value="snapchat"></option>
+            <option value="discord"></option>
+            <option value="reddit"></option>
+            <option value="pinterest"></option>
+            <option value="gp"></option>
+            <option value="robi"></option>
+            <option value="ryze"></option>
+            <option value="airtel"></option>
+            <option value="banglalink"></option>
+            <option value="teletalk"></option>
+            <option value="skitto"></option>
+          </datalist>
+          <datalist id="countryNameOptions"></datalist>
+          <datalist id="countryCodeOptions"></datalist>
+          <div class="row">
+            <button id="saveProfileBtn" class="btn primary" type="submit">Save Profile</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="servers" class="screen">
+        <div class="home-grid">
+          <button id="openV2rayBtn" class="home-card" type="button">
+            <strong>Add V2Ray Server</strong>
+          </button>
+          <button id="openSshBtn" class="home-card" type="button">
+            <strong>Add SSH Server</strong>
+          </button>
+        </div>
+      </section>
+
+      <section id="sshPage" class="screen">
+        <form id="sshForm" class="card form narrow">
+          <h2 id="sshFormTitle">SSH Server</h2>
+          <input id="sshDocId" type="hidden">
+
+          <label>SSH Mode
+            <select id="sshMode" required>
+              <option value="SSH-SSL">SSH-SSL</option>
+              <option value="SSH-Payload">SSH-Payload</option>
+              <option value="SSH Proxy Payload">SSH Proxy Payload</option>
+            </select>
+          </label>
+
+          <label id="sshHostWrap">Host<input id="sshHost" required></label>
+          <label>Country<input id="sshCountry" list="countryNameOptions" placeholder="Singapore"></label>
+          <label>Flag Code<input id="sshFlagCode" list="countryCodeOptions" maxlength="2" placeholder="SG"></label>
+          <label id="sshPortWrap">Port<input id="sshPort" type="number" min="1" max="65535"></label>
+          <label id="sshUserWrap">User<input id="sshUser" required></label>
+          <label id="sshPasswordWrap">Password<input id="sshPassword" required></label>
+          <label id="sshSniWrap">SNI<input id="sshSni"></label>
+          <label id="sshPayloadWrap" class="span-2">Payload<textarea id="sshPayload" rows="3"></textarea></label>
+          <label id="sshProxyPortWrap">Proxy:Port<input id="sshProxyPort" placeholder="proxy.example.com:8080"></label>
+
+
+          <div class="row">
+            <button id="saveSshBtn" class="btn primary" type="submit">Save Server</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="v2rayChoice" class="screen">
+        <div class="home-grid">
+          <button id="openV2rayCustomBtn" class="home-card" type="button">
+            <strong>Add Custom V2Ray Server</strong>
+          </button>
+          <button id="openV2rayClipboardBtn" class="home-card" type="button">
+            <strong>Add V2Ray from Clipboard</strong>
+          </button>
+        </div>
+      </section>
+
+      <section id="v2rayClipboardPage" class="screen">
+        <form id="v2rayClipboardForm" class="card form narrow">
+          <h2>Import from Clipboard</h2>
+          <label>Paste Link (vmess://, vless://, trojan://)<input id="v2rayClipboardInput" required placeholder="vmess://..."></label>
+          <div class="row">
+            <button id="saveV2rayClipboardBtn" class="btn primary" type="submit">Import</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="v2rayPage" class="screen">
+        <form id="v2rayForm" class="card form narrow">
+          <h2 id="v2rayFormTitle">V2RAY Server</h2>
+          <input id="v2rayDocId" type="hidden">
+
+          <label>Type
+            <select id="v2rayType" required>
+              <option value="VMess">VMess</option>
+              <option value="VLess">VLess</option>
+              <option value="Trojan">Trojan</option>
+            </select>
+          </label>
+          <label>Host<input id="v2rayHost" required></label>
+          <label>Port<input id="v2rayPort" type="number" min="1" max="65535" required></label>
+          <label>Country<input id="v2rayCountry" list="countryNameOptions" placeholder="Singapore"></label>
+          <label>Flag Code<input id="v2rayFlagCode" list="countryCodeOptions" maxlength="2" placeholder="SG"></label>
+          <label>UID<input id="v2rayUid" required></label>
+          <label>Network
+            <select id="v2rayNetwork" required>
+              <option value="WS">WS</option>
+              <option value="TCP">TCP</option>
+            </select>
+          </label>
+          <label>TLS
+            <select id="v2rayTls" required>
+              <option value="TLS">TLS</option>
+              <option value="Non-TLS">Non-TLS</option>
+            </select>
+          </label>
+          <label id="v2rayPathWrap">Path<input id="v2rayPath"></label>
+          <label id="v2raySniWrap">SNI<input id="v2raySni"></label>
+
+
+          <div class="row">
+            <button id="saveV2rayBtn" class="btn primary" type="submit">Save Server</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
